@@ -1,0 +1,16 @@
+services:
+  whoami:
+    image: traefik/whoami
+    container_name: proxy-test
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami.rule=Host(`teste.local`)
+      - traefik.http.routers.whoami.entrypoints=web
+      - traefik.http.services.whoami.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true
+    name: reverse-proxy

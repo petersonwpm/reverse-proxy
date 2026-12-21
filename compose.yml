@@ -9,10 +9,15 @@ services:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
       - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --providers.file.directory=/state/dynamic
+      - --providers.file.watch=true
     ports:
       - "80:80"
+      - "127.0.0.1:443:443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./state:/state:ro
     networks:
       - proxy
 

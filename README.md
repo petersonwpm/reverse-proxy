@@ -66,6 +66,6 @@ Access the application at `http://app.local`.
 
 - Only containers explicitly enabled through `traefik.enable=true` are exposed.
 - Keep databases and other internal services off the proxy network unless they need HTTP routing.
-- The proxy uses HTTP only.
+- The proxy exposes HTTP on `web` and HTTPS on `websecure`; HTTPS routers use the `lab.test` certificate loaded from `state/dynamic`.
 - The Docker socket is mounted read-only, which does not eliminate the security risks of Docker API access.
 - The `reverse-proxy` network is managed by this Compose project. Stopping the proxy with `docker compose down` may remove the network when no other containers are using it.

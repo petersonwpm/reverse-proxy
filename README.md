@@ -62,6 +62,10 @@ Add the hostname to `/etc/hosts`:
 
 Access the application at `http://app.local`.
 
+## MCP Server (optional)
+
+The `mcp/` directory contains an optional local Model Context Protocol server that lets AI assistants inspect, bootstrap, and troubleshoot this proxy through structured tools. Normal Compose usage is unchanged. See [mcp/README.md](mcp/README.md) for the human guide, safety notes, and tool overview.
+
 ## Notes
 
 - Only containers explicitly enabled through `traefik.enable=true` are exposed.

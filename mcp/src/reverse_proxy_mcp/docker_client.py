@@ -9,7 +9,7 @@ from .config import PROXY_CONTAINER, PROXY_NETWORK
 
 
 def inspect_container(name: str = PROXY_CONTAINER) -> tuple[dict | None, str | None]:
-    result = run(["docker", "inspect", name], timeout=10)
+    result = run(["docker", "inspect", name], timeout=10, max_output_chars=None)
     if not result.ok:
         detail = result.error or (result.stderr or "").strip() or "docker inspect failed"
         if "No such object" in detail or "No such container" in detail:
@@ -70,7 +70,7 @@ def container_summary(name: str = PROXY_CONTAINER) -> tuple[dict | None, str | N
 
 
 def inspect_network(name: str = PROXY_NETWORK) -> tuple[dict | None, str | None]:
-    result = run(["docker", "network", "inspect", name], timeout=10)
+    result = run(["docker", "network", "inspect", name], timeout=10, max_output_chars=None)
     if not result.ok:
         detail = result.error or (result.stderr or "").strip() or "docker network inspect failed"
         if "No such network" in detail or "not found" in detail.lower():
@@ -106,13 +106,14 @@ def running_traefik_containers() -> tuple[list[dict], str | None]:
             "{{.ID}}",
         ],
         timeout=10,
+        max_output_chars=None,
     )
     if not result.ok:
         return [], result.error or (result.stderr or "").strip() or "docker ps failed"
     ids = [line.strip() for line in result.stdout.splitlines() if line.strip()]
     if not ids:
         return [], None
-    inspected = run(["docker", "inspect", *ids], timeout=20)
+    inspected = run(["docker", "inspect", *ids], timeout=20, max_output_chars=None)
     if not inspected.ok:
         return [], inspected.error or (inspected.stderr or "").strip() or "docker inspect failed"
     try:

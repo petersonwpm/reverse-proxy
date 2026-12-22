@@ -11,12 +11,12 @@ from typing import Sequence
 MAX_OUTPUT_CHARS = 16_000
 
 
-def _clip(value: str | None) -> str:
+def _clip(value: str | None, limit: int | None = MAX_OUTPUT_CHARS) -> str:
     if not value:
         return ""
-    if len(value) <= MAX_OUTPUT_CHARS:
+    if limit is None or len(value) <= limit:
         return value
-    return value[:MAX_OUTPUT_CHARS] + "\n...[truncated]"
+    return value[:limit] + "\n...[truncated]"
 
 
 @dataclass
@@ -48,6 +48,7 @@ def run(
     timeout: float = 10.0,
     input_text: str | None = None,
     cwd: Path | None = None,
+    max_output_chars: int | None = MAX_OUTPUT_CHARS,
 ) -> CommandResult:
     """Run a command without a shell and convert failures into a result object."""
     argv = [str(arg) for arg in args]
@@ -71,8 +72,14 @@ def run(
         return CommandResult(
             args=argv,
             returncode=None,
-            stdout=_clip(exc.stdout if isinstance(exc.stdout, str) else ""),
-            stderr=_clip(exc.stderr if isinstance(exc.stderr, str) else ""),
+            stdout=_clip(
+                exc.stdout if isinstance(exc.stdout, str) else "",
+                max_output_chars,
+            ),
+            stderr=_clip(
+                exc.stderr if isinstance(exc.stderr, str) else "",
+                max_output_chars,
+            ),
             error=f"command timed out after {timeout:g}s",
             timed_out=True,
         )
@@ -82,6 +89,6 @@ def run(
     return CommandResult(
         args=argv,
         returncode=completed.returncode,
-        stdout=_clip(completed.stdout),
-        stderr=_clip(completed.stderr),
+        stdout=_clip(completed.stdout, max_output_chars),
+        stderr=_clip(completed.stderr, max_output_chars),
     )

@@ -18,12 +18,13 @@ from .validation import issue
 mcp = MCPServer(
     "reverse-proxy",
     instructions=(
-        "Operate and diagnose the shared local Traefik reverse proxy in "
-        "~/labs/reverse-proxy. Use proxy_status and setup_proxy_env to prepare "
-        "the environment, list_routes to inspect configured routes, "
-        "ensure_host_mapping for 127.0.0.1 host mappings, and check_route to "
-        "verify an application route. This server never exposes arbitrary shell "
-        "execution and does not remove containers, networks, or project data."
+        "Operate and diagnose the shared local Traefik reverse proxy from the "
+        "reverse-proxy project (https://github.com/petersonwpm/reverse-proxy). "
+        "Use proxy_status and setup_proxy_env to prepare the environment, "
+        "list_routes to inspect configured routes, ensure_host_mapping for "
+        "127.0.0.1 host mappings, and check_route to verify an application "
+        "route. This server never exposes arbitrary shell execution and does "
+        "not remove containers, networks, or project data."
     ),
 )
 

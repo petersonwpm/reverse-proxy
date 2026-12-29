@@ -64,27 +64,28 @@ An `error` issue blocks readiness; a `warning` is informational or non-blocking 
 
 ## Registration and usage
 
-On this machine the server is already configured globally in `~/.config/opencode/opencode.jsonc` as `reverse-proxy`. Check it with:
+Clone the repository and register the server with an MCP-capable client (for
+example, OpenCode):
 
 ```bash
-opencode mcp list
-```
-
-To register it on another machine/checkout:
-
-```bash
+git clone https://github.com/petersonwpm/reverse-proxy.git
+cd reverse-proxy/mcp
 opencode mcp add reverse-proxy --global -- \
-  /home/williams/.local/bin/uv run \
-  --directory /home/williams/labs/reverse-proxy/mcp \
-  reverse-proxy-mcp
+  uv run --directory "$(pwd)" reverse-proxy-mcp
 ```
 
-The client launches it automatically; you do not need to start it manually. If you want to run it directly for troubleshooting, protocol messages use stdout, so diagnostics must go to stderr.
+If `uv` is not on the client's `PATH`, use its absolute path in the command.
+For non-editable installs, set `REVERSE_PROXY_ROOT` to the repository checkout.
+The client launches the server automatically; you do not need to start it
+manually. If you want to run it directly for troubleshooting, protocol messages
+use stdout, so diagnostics must go to stderr.
 
 ## Development
 
+From the repository root:
+
 ```bash
-cd ~/labs/reverse-proxy/mcp
+cd mcp
 uv sync --python 3.12
 uv run pytest
 uv run reverse-proxy-mcp
